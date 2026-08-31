@@ -1,4 +1,5 @@
-print("=====================================")
-print("       SISTEMA AGROCBA")
-print("=====================================")
-print("Sistema iniciado correctamente")
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
