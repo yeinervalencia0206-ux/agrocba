@@ -113,8 +113,8 @@ def eliminar_producto():
         print("Producto no encontrado.")
         return
 
-    confirmacion = input(f"¿Desea eliminar '{productos[codigo]['nombre']}'? (s/n): ").strip().lower()
-    if confirmacion == 's':
+    confirmacion = input(f"¿Desea eliminar '{productos[codigo]['nombre']}'? (y/n): ").strip().lower()
+    if confirmacion == 'y':
         del productos[codigo]
         print("Producto eliminado correctamente.")
     else:
@@ -152,3 +152,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    def calcular_inventario():
+    print("\n--- Valor Total del Inventario ---")
+    # ERROR INTENCIONAL: se usó + en vez de *
+    total = sum(p["cantidad"] + p["precio"] for p in productos.values())
+    print(f"El valor total del inventario es: ${total:.2f}")
