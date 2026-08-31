@@ -1,5 +1,4 @@
-__pycache__/
-*.pyc
-.venv/
-venv/
-.env
+print("=====================================")
+print("       SISTEMA AGROCBA")
+print("=====================================")
+print("Sistema iniciado correctamente")
