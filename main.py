@@ -1,11 +1,9 @@
-# Diccionario global para guardar los productos del inventario
+
 productos = {}
 
 def mostrar_menu():
-    """Muestra el menú principal de opciones"""
-    print("\n=====================================")
-    print("       SISTEMA AGROCBA")
-    print("=====================================")
+    print("       SISTEMA AGROCBA   ")
+    print("   ")
     print("1. Registrar producto")
     print("2. Consultar productos")
     print("3. Buscar producto")
@@ -15,7 +13,6 @@ def mostrar_menu():
     print("7. Salir")
 
 def registrar_producto():
-    """RF01: Registra un producto solicitando código, nombre, categoría, cantidad y precio"""
     print("\n--- Registrar Producto ---")
     codigo = input("Código: ").strip()
     
@@ -54,7 +51,6 @@ def registrar_producto():
     print("¡Producto registrado con éxito!")
 
 def consultar_productos():
-    """RF02: Muestra la lista de todos los productos o notifica si no existen registros"""
     print("\n--- Consultar Productos ---")
     if not productos:
         print("No hay productos registrados.")
@@ -64,7 +60,6 @@ def consultar_productos():
         print(f"[{cod}] {prod['nombre']} | Cat: {prod['categoria']} | Cant: {prod['cantidad']} | Precio: ${prod['precio']}")
 
 def buscar_producto():
-    """RF03: Busca un producto por código y muestra sus datos"""
     print("\n--- Buscar Producto ---")
     codigo = input("Ingrese el código a buscar: ").strip()
 
@@ -75,7 +70,6 @@ def buscar_producto():
         print("Producto no encontrado.")
 
 def actualizar_producto():
-    """RF04: Modifica los datos de un producto conservando su código"""
     print("\n--- Actualizar Producto ---")
     codigo = input("Ingrese el código del producto a actualizar: ").strip()
 
@@ -105,7 +99,6 @@ def actualizar_producto():
         print("Los valores numéricos ingresados no son válidos.")
 
 def eliminar_producto():
-    """RF05: Elimina un producto por código pidiendo confirmación"""
     print("\n--- Eliminar Producto ---")
     codigo = input("Ingrese el código del producto a eliminar: ").strip()
 
@@ -121,13 +114,11 @@ def eliminar_producto():
         print("Eliminación cancelada.")
 
 def calcular_inventario():
-    """RF06: Calcula la suma total de (cantidad * precio) de todos los productos"""
     print("\n--- Valor Total del Inventario ---")
     total = sum(p["cantidad"] * p["precio"] for p in productos.values())
     print(f"El valor total del inventario es: ${total:.2f}")
 
 def main():
-    """Función principal para el control del menú"""
     while True:
         mostrar_menu()
         opcion = input("Seleccione una opción: ").strip()
@@ -150,10 +141,7 @@ def main():
         else:
             print("Opción inválida. Intente de nuevo.")
 
+
 if __name__ == "__main__":
     main()
-    def calcular_inventario():
-    print("\n--- Valor Total del Inventario ---")
-    # ERROR INTENCIONAL: se usó + en vez de *
-    total = sum(p["cantidad"] + p["precio"] for p in productos.values())
-    print(f"El valor total del inventario es: ${total:.2f}")
+
